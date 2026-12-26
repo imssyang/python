@@ -14,11 +14,14 @@ IFS=:$IFS; export PYTHONPATH="${package_paths[*]}"; IFS=${IFS#?}
 export PYTHONWARNINGS="ignore::DeprecationWarning"
 export PYTHONNOUSERSITE=1
 
+# pytest
+#export PYTEST_ADDOPTS="-vv --disable-pytest-warnings --durations=0 -s -o log_cli=true --log-level=INFO"
+
 # virtualenvwrapper
-export WORKON_HOME=/opt/python/envs
-if [[ -f ${WORKON_HOME}/virtualenvwrapper.sh ]]; then
-  source ${WORKON_HOME}/virtualenvwrapper.sh
-fi
+#export WORKON_HOME=/opt/python/envs
+#if [[ -f ${WORKON_HOME}/virtualenvwrapper.sh ]]; then
+#  source ${WORKON_HOME}/virtualenvwrapper.sh
+#fi
 #export VIRTUALENVWRAPPER_PYTHON=/opt/python3/bin/python3
 
 # pipx
@@ -31,9 +34,6 @@ fi
 
 # virtualenv
 #export VIRTUALENV_CONFIG_FILE=/opt/python3/conf/virtualenv.ini
-
-# pytest
-export PYTEST_ADDOPTS="-vv --disable-pytest-warnings --durations=0 -s -o log_cli=true --log-level=INFO"
 
 # alias
 #alias uwsgitop="uwsgitop localhost:2031"
